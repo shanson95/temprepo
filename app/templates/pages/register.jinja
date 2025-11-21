@@ -1,0 +1,47 @@
+{% extends "layouts/main.jinja" %}
+<!---->
+{% block title %}Register{% endblock %}
+<!---->
+{% block content %}
+<form action="/register" method="POST" class="mw-sm p-4 border rounded-4 mt-4">
+  <h1 class="mb-4">Register</h1>
+  <div class="mb-3">
+    <label for="name" class="form-label">Full Name</label>
+    <input type="text" name="name" id="name" class="form-control" value="{{ form_data.name if form_data else '' }}" />
+  </div>
+  <div class="mb-3">
+    <label for="email" class="form-label">Email</label>
+    <input type="email" name="email" id="email" class="form-control"
+      value="{{ form_data.email if form_data else '' }}" />
+  </div>
+  <div class="mb-3">
+    <label for="password" class="form-label">Password</label>
+    <input type="password" name="password" id="password" class="form-control" />
+  </div>
+  <div class="mb-3">
+    <label for="cofirm_password" class="form-label">Confirm Password</label>
+    <input type="password" name="confirm_password" id="confirm_password" class="form-control" />
+  </div>
+  <hr>
+  <h2 class="mb-3">Select roles</h2>
+  <div class="mb-3 form-check form-switch">
+    <input type="checkbox" name="employee" class="form-check-input" role="switch" id="employee-checkbox" {{ 'checked' if
+      form_data and form_data.employee else '' }}>
+    <label for="employee-checkbox">Employee</label>
+  </div>
+  <div class="mb-3 form-check form-switch">
+    <input type="checkbox" name="auditor" class="form-check-input" role="switch" id="auditor-checkbox" {{ 'checked' if
+      form_data and form_data.auditor else '' }}>
+    <label for="auditor-checkbox">Auditor</label>
+  </div>
+  <div class="mb-3 form-check form-switch">
+    <input type="checkbox" name="payroll" class="form-check-input" role="switch" id="payroll-checkbox" {{ 'checked' if
+      form_data and form_data.payroll else '' }}>
+    <label for="payroll-checkbox">Payroll</label>
+  </div>
+  {{ form_errors() }}
+  <button type="submit" class="btn btn-primary w-100">Register</button>
+  <p class="mt-2 text-body-secondary">Already have an account? <a href="/login">Log in.</a></p>
+</form>
+{% endblock %}
+<!---->

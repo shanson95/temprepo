@@ -1,0 +1,16 @@
+{% extends "layout.jinja" %}
+
+{% block content %}
+
+<div class="container">
+  <div class="row align-items-start">
+    <main class="col-md">
+      {% block main %}{% endblock %}
+    </main>
+    <aside class="col-md-4">
+      {% block sidebar %}{% endblock %}
+    </aside>
+  </div>
+</div>
+
+{% endblock %}

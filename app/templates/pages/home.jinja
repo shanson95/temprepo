@@ -1,0 +1,58 @@
+{% extends "layout.jinja" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="row">
+    <!-- My Trips Table -->
+    <div class="col-md-8">
+      <h2 class="mb-3">My Trips</h2>
+      {% if trips %}
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Trip</th>
+            <th>Distance (miles)</th>
+            <th>Total Cost</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for trip in trips %}
+          <tr>
+            <td>{{ trip.name }}</td>
+            <td>{{ trip.distance }}</td>
+            <td>{{ "%.2f"|format(trip.total_amount) }}</td>
+            <td>{{ trip.status.value }}</td>
+            <td>
+              <a href="{{ url_for('trip.trip_detail', trip_id=trip.id) }}" class="btn btn-sm btn-outline-primary">
+                View
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p>You have no trips yet.</p>
+      {% endif %}
+    </div>
+
+    <!-- My Expenses Summary -->
+    <div class="col-md-4">
+      <h2 class="mb-3">My Expenses</h2>
+      <div class="card">
+        <div class="card-body">
+          <p class="mb-1">Draft: <strong>{{ "%.2f"|format(draft_total) }}</strong></p>
+          <p class="mb-1">Pending: <strong>{{ "%.2f"|format(pending_total) }}</strong></p>
+          <p class="mb-1">Approved: <strong>{{ "%.2f"|format(approved_total) }}</strong></p>
+          <hr>
+          <p class="mb-0">Total: <strong>{{ "%.2f"|format(total_expenses) }}</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

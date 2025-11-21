@@ -1,0 +1,24 @@
+{% if expenses %}
+<table class="table table-sm align-middle">
+  <thead>
+    <tr>
+      <th scope="col">When</th>
+      <th scope="col">Type</th>
+      <th scope="col" class="text-end">Amount</th>
+      <th scope="col">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for e in expenses %}
+    <tr>
+      <td>{{ e.created_at or e.id }}</td>
+      <td>{{ e.category.value }}</td>
+      <td class="text-end">${{ '%.2f'|format(e.amount) }}</td>
+      <td>{{ e.description }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="alert alert-secondary m-0">No expenses yet — add one on the left.</div>
+{% endif %}

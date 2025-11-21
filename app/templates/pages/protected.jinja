@@ -1,0 +1,17 @@
+{% extends "layouts/columns.jinja" %}
+<!---->
+{% block title %}Protected Route{% endblock %}
+<!---->
+{% block main %}
+
+<h1>Protected Route</h1>
+<p>This route is only accessibly by users with the Auditor role.</p>
+<p>You are logged in as <strong>{{current_user.name}}</strong></p>
+
+{% endblock %}
+
+{% block sidebar %}
+<p>This is a sidebar</p>
+{% endblock %}
+
+<!---->

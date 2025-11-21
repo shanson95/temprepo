@@ -1,0 +1,21 @@
+<div class="card">
+  <div class="card-body">
+    <h5 class="card-title mb-3">Totals</h5>
+    <ul class="list-group mb-3">
+      {% if by_cat %}
+        {% for cat, amt in by_cat.items() %}
+          <li class="list-group-item d-flex justify-content-between">
+            <span class="text-capitalize">{{ cat }}</span>
+            <strong>${{ "%.2f"|format(amt) }}</strong>
+          </li>
+        {% endfor %}
+      {% else %}
+        <li class="list-group-item text-body-secondary">No category totals yet.</li>
+      {% endif %}
+    </ul>
+    <div class="d-flex justify-content-between">
+      <span class="fw-semibold">Overall</span>
+      <span class="fw-bold">${{ "%.2f"|format(total) }}</span>
+    </div>
+  </div>
+</div>

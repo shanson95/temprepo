@@ -1,0 +1,11 @@
+form.mw-sm {
+  /* Bootstrap "sm" breakpoint */
+  max-width: min(100% - 1.5rem, 576px);
+  margin: 0 auto;
+}
+
+.home-divider {
+  height: 1px; 
+  border: 0;
+  background: black;
+}

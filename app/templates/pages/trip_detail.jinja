@@ -1,0 +1,95 @@
+{% extends "layout.jinja" %}
+
+{% block title %}Trip Detail{% endblock %}
+
+{% block content %}
+<div class="container mb-4">
+  <h1 class="mb-3">{{ trip.name }}</h1>
+
+  <p>Distance: {{ "%.1f"|format(trip.distance) }} miles</p>
+  <p>Total expenses: ${{ "%.2f"|format(trip.total_amount) }}</p>
+
+  <h2 class="mt-4">Status</h2>
+  <span class="badge bg-secondary">
+    {{ trip.status.value|capitalize }}
+  </span>
+
+  <h2 class="mt-4">Expenses</h2>
+
+  {% if trip.expenses %}
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Category</th>
+          <th>Amount</th>
+          <th>Description</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for expense in trip.expenses %}
+          <tr>
+            <td>{{ expense.name }}</td>
+            <td>{{ expense.category.value }}</td>
+            <td>${{ "%.2f"|format(expense.amount) }}</td>
+            <td>{{ expense.description }}</td>
+            <td>
+              <form method="post"
+                    action="{{ url_for('trip.remove_expense', trip_id=trip.id, expense_id=expense.id) }}">
+                <button type="submit" class="btn btn-sm btn-danger">Remove</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No expenses yet.</p>
+  {% endif %}
+
+  <h3 class="mt-4">Add Expense</h3>
+  {{ form_errors() }}
+  <form method="post" action="{{ url_for('trip.add_expense', trip_id=trip.id) }}">
+    <div class="mb-3">
+      <label class="form-label">Name</label>
+      <input type="text" class="form-control" name="name">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Category</label>
+      <select name="category" class="form-select">
+        {% for c in ExpenseCategory %}
+          <option value="{{ c.name }}">{{ c.value }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Amount</label>
+      <input type="number" step="0.01" class="form-control" name="amount">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <textarea class="form-control" name="description"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Add Expense</button>
+  </form>
+
+  <h3 class="mt-4">Update Status</h3>
+  <form method="post" action="{{ url_for('trip.update_status', trip_id=trip.id) }}">
+    <div class="mb-3">
+      <select name="status" class="form-select">
+        {% for s in TripStatus %}
+          <option value="{{ s.value }}" {% if s == trip.status %}selected{% endif %}>
+            {{ s.value|capitalize }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit" class="btn btn-secondary">Update</button>
+  </form>
+</div>
+{% endblock %}
