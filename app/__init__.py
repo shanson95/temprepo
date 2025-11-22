@@ -4,6 +4,7 @@ from flask import Flask
 from flask_login import LoginManager
 
 from app.extensions import db
+from app.decorators import form_errors
 from app.features.main.routes import main_bp
 from app.features.user.routes import auth_bp
 from app.features.trip.routes import trip_bp
@@ -86,5 +87,5 @@ def create_app(config_class=None):
             ExpenseCategory=ExpenseCategory,
             TripStatus=TripStatus,
         )
-
+    app.jinja_env.globals["form_errors"] = form_errors
     return app

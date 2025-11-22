@@ -3,20 +3,73 @@
 {% block title %}Home{% endblock %}
 
 {% block content %}
-<div class="container">
-  <div class="row">
-    <!-- My Trips Table -->
+<div class="container mb-4">
+  <h1 class="mb-4">Home Page</h1>
+
+  {# Top row: Add Expense + pretty Totals card (old look) #}
+  <div class="row g-4 mt-2">
+    <div class="col-12 col-lg-6">
+      <form
+        action="/expenses/new"
+        method="post"
+        enctype="multipart/form-data"
+        class="p-4 border rounded-4"
+        hx-post="/expenses/new"
+        hx-encoding="multipart/form-data"
+      >
+        <h2 class="mb-3">Add Expense</h2>
+
+        <div class="mb-3">
+          <label class="form-label" for="category">Type</label>
+          <select class="form-select" id="category" name="category">
+            <option value="">Select a type</option>
+            {% for cat in ExpenseCategory %}
+              <option value="{{ cat.value }}">{{ cat.name|capitalize }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="amount">Amount</label>
+          <input type="number" step="0.01" class="form-control" id="amount" name="amount">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="description">Description</label>
+          <input type="text" class="form-control" id="description" name="description">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="receipt">Receipt (optional)</label>
+          <input type="file" class="form-control" id="receipt" name="receipt">
+        </div>
+
+        <button class="btn btn-primary" type="submit">Add Expense</button>
+      </form>
+    </div>
+
+    <div class="col-12 col-lg-6">
+      {# Category totals, loaded via HTMX just like the old UI #}
+      <div class="mb-4" id="expenses-totals"
+           hx-get="/expenses/fragment/totals"
+           hx-trigger="load, refresh from:body">
+      </div>
+    </div>
+  </div>
+
+  {# Bottom row: My Trips table + status-based totals for tests #}
+  <div class="row mt-5">
     <div class="col-md-8">
       <h2 class="mb-3">My Trips</h2>
       {% if trips %}
       <table class="table table-striped">
         <thead>
           <tr>
-            <th>Trip</th>
+            <th>Name</th>
             <th>Distance (miles)</th>
-            <th>Total Cost</th>
+            <th>Total</th>
             <th>Status</th>
-            <th></th>
+            <th>View</th>
           </tr>
         </thead>
         <tbody>
@@ -27,29 +80,28 @@
             <td>{{ "%.2f"|format(trip.total_amount) }}</td>
             <td>{{ trip.status.value }}</td>
             <td>
-              <a href="{{ url_for('trip.trip_detail', trip_id=trip.id) }}" class="btn btn-sm btn-outline-primary">
-                View
-              </a>
+              <a href="/trip/{{ trip.id }}">View</a>
             </td>
           </tr>
           {% endfor %}
         </tbody>
       </table>
       {% else %}
-      <p>You have no trips yet.</p>
+        <p>No trips yet.</p>
       {% endif %}
     </div>
 
-    <!-- My Expenses Summary -->
     <div class="col-md-4">
       <h2 class="mb-3">My Expenses</h2>
       <div class="card">
         <div class="card-body">
-          <p class="mb-1">Draft: <strong>{{ "%.2f"|format(draft_total) }}</strong></p>
-          <p class="mb-1">Pending: <strong>{{ "%.2f"|format(pending_total) }}</strong></p>
-          <p class="mb-1">Approved: <strong>{{ "%.2f"|format(approved_total) }}</strong></p>
+          <p class="mb-1">Draft Total: <strong>{{ "%.2f"|format(draft_total) }}</strong></p>
+          <p class="mb-1">Pending Total: <strong>{{ "%.2f"|format(pending_total) }}</strong></p>
+          <p class="mb-1">Approved Total: <strong>{{ "%.2f"|format(approved_total) }}</strong></p>
           <hr>
-          <p class="mb-0">Total: <strong>{{ "%.2f"|format(total_expenses) }}</strong></p>
+          <p class="mb-0">All Non-Paid Trips Total:
+            <strong>{{ "%.2f"|format(total_expenses) }}</strong>
+          </p>
         </div>
       </div>
     </div>

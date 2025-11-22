@@ -23,6 +23,19 @@ def catch_all(
 
     return decorator
 
+def form_errors(form=None):
+    """Return a list of all form errors for rendering in templates."""
+    errors = []
+
+    # If no form was passed, just return an empty list so templates don't blow up
+    if form is None:
+        return errors
+
+    if getattr(form, "errors", None):
+        for field, msgs in form.errors.items():
+            for msg in msgs:
+                errors.append(f"{field}: {msg}")
+    return errors
 
 def require_roles(
     *,
